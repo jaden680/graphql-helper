@@ -17,6 +17,33 @@ npx gql-helper generate fragments <TypeName> \
 
 생성 결과는 기본적으로 `./graphql/<TypeName>/GraphQL<TypeName>Fragments.graphql` 파일에 저장
 
+### remove-duplicates (중복 fragment 제거)
+GraphQL 파일에서 중복된 fragment 정의를 찾아 제거합니다. 같은 이름의 fragment가 여러 번 정의된 경우:
+- 내용이 동일하면 하나만 남깁니다
+- 내용이 다르면 첫 번째 정의만 유지하고 경고를 표시합니다
+
+```bash
+npx gql-helper remove-duplicates <파일경로>
+```
+
+옵션:
+- `--dry-run`: 실제로 파일을 수정하지 않고 미리보기만 표시
+- `-v, --verbose`: 자세한 정보 출력 (fragment 개수, 중복 개수 등)
+
+별칭: `dedupe`, `dedup`
+
+예시:
+```bash
+# 기본 사용
+npx gql-helper remove-duplicates ./graphql/fragments.graphql
+
+# Dry run으로 미리보기
+npx gql-helper dedupe ./graphql/fragments.graphql --dry-run
+
+# 자세한 정보와 함께 실행
+npx gql-helper dedupe ./graphql/fragments.graphql --verbose
+```
+
 ## 개발 스크립트
 
 - `npm run dev`: `ts-node`를 이용해 CLI를 로컬에서 실행 (예: `npm run dev -- generate fragments <TypeName>`)

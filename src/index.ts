@@ -3,6 +3,7 @@ import "dotenv/config";
 import { Command } from "commander";
 import { resolveConfig, type CliOptions } from "./config.js";
 import { runGenerator } from "./runner.js";
+import { runDeduplicator } from "./deduplicateRunner.js";
 
 const program = new Command();
 
@@ -41,6 +42,25 @@ generateCommand
     try {
       const config = resolveConfig(typeName, options);
       await runGenerator(config);
+    } catch (error) {
+      handleError(error);
+    }
+  });
+
+program
+  .command("remove-duplicates")
+  .aliases(["dedupe", "dedup"])
+  .description("GraphQL 파일에서 중복된 fragment 정의를 제거")
+  .argument("<file>", "처리할 GraphQL 파일 경로")
+  .option("--dry-run", "실제로 파일을 수정하지 않고 미리보기만 표시", false)
+  .option("-v, --verbose", "자세한 정보 출력", false)
+  .action(async (file: string, options: { dryRun?: boolean; verbose?: boolean }) => {
+    try {
+      await runDeduplicator({
+        filePath: file,
+        dryRun: options.dryRun,
+        verbose: options.verbose,
+      });
     } catch (error) {
       handleError(error);
     }
